@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "MangaStore API",
+    "_postman_id": "c5f8b6b1-2a38-4d5e-9c4f-35b916f9bf1b",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "mangaId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "List mangas",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/mangas", "host": ["{{baseUrl}}"], "path": ["mangas"] }
+      }
+    },
+    {
+      "name": "Get manga by id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/mangas/{{mangaId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["mangas", "{{mangaId}}"]
+        }
+      }
+    },
+    {
+      "name": "Create manga",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"One Piece\",\n  \"genre\": \"Shonen\",\n  \"price\": 9.99,\n  \"cover\": \"https://example.com/one-piece.jpg\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/mangas", "host": ["{{baseUrl}}"], "path": ["mangas"] }
+      }
+    },
+    {
+      "name": "Update manga",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"One Piece (Updated)\",\n  \"genre\": \"Shonen\",\n  \"price\": 10.99,\n  \"cover\": \"https://example.com/one-piece.jpg\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/mangas/{{mangaId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["mangas", "{{mangaId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete manga",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/mangas/{{mangaId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["mangas", "{{mangaId}}"]
+        }
+      }
+    }
+  ]
+}
+
