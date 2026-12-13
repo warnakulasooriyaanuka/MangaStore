@@ -1,20 +1,21 @@
 import {
   Box,
   Card,
-  CardContent,
   Container,
-  FormControlLabel,
+  Divider,
   Stack,
   Switch,
   TextField,
   Typography,
 } from '@mui/material'
 import { useState } from 'react'
+import PaletteIcon from '@mui/icons-material/Palette'
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney'
 
 export function SettingsPage({ mode, onChangeMode }) {
   const [settings, setSettings] = useState({
-    currency: 'USD',
-    compactCards: false,
+    currency: 'USD ($)',
+    notifications: true,
   })
 
   function update(field) {
@@ -25,40 +26,88 @@ export function SettingsPage({ mode, onChangeMode }) {
   }
 
   return (
-    <Container sx={{ py: 4 }}>
-      <Stack spacing={2.5}>
+    <Container maxWidth="md" sx={{ py: 5 }}>
+      <Stack spacing={3}>
+        {/* Header */}
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 900, letterSpacing: -0.5 }}>
-            Settings
+          <Typography variant="h4" sx={{ fontWeight: 900, color: '#ffffff' }}>
+            Store Settings
           </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Personalize the UI (local-only for now).
+          <Typography variant="body2" sx={{ color: '#9ca3af', mt: 0.5 }}>
+            Manage store preferences and display options
           </Typography>
         </Box>
 
+        {/* Display Settings */}
         <Card
-          variant="outlined"
           sx={{
-            background: 'linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02))',
-            backdropFilter: 'blur(10px)',
+            bgcolor: '#141824',
+            border: '1px solid #232a3b',
+            borderRadius: 1.5,
+            p: 3,
           }}
         >
-          <CardContent>
-            <Stack spacing={2}>
-              <FormControlLabel
-                control={<Switch checked={mode === 'dark'} onChange={() => onChangeMode(mode === 'dark' ? 'light' : 'dark')} />}
-                label="Dark mode"
-              />
-              <TextField label="Currency (display)" value={settings.currency} onChange={update('currency')} />
-              <FormControlLabel
-                control={<Switch checked={settings.compactCards} onChange={update('compactCards')} />}
-                label="Compact cards"
+          <Typography sx={{ fontWeight: 800, color: '#ffffff', fontSize: 16, mb: 2 }}>
+            Appearance & Preferences
+          </Typography>
+
+          <Stack spacing={2.5}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <Box>
+                <Typography variant="body2" sx={{ fontWeight: 700, color: '#ffffff' }}>
+                  Dark Theme Mode
+                </Typography>
+                <Typography variant="caption" sx={{ color: '#9ca3af' }}>
+                  Matte dark solid store theme
+                </Typography>
+              </Box>
+              <Switch
+                checked={mode === 'dark'}
+                onChange={() => onChangeMode(mode === 'dark' ? 'light' : 'dark')}
+                sx={{
+                  '& .MuiSwitch-switchBase.Mui-checked': { color: '#1a9fff' },
+                  '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#1a9fff' },
+                }}
               />
             </Stack>
-          </CardContent>
+
+            <Divider sx={{ borderColor: '#232a3b' }} />
+
+            <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <Box>
+                <Typography variant="body2" sx={{ fontWeight: 700, color: '#ffffff' }}>
+                  Store Notifications
+                </Typography>
+                <Typography variant="caption" sx={{ color: '#9ca3af' }}>
+                  Notify me of new chapter releases and discounts
+                </Typography>
+              </Box>
+              <Switch
+                checked={settings.notifications}
+                onChange={update('notifications')}
+                sx={{
+                  '& .MuiSwitch-switchBase.Mui-checked': { color: '#1a9fff' },
+                  '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#1a9fff' },
+                }}
+              />
+            </Stack>
+
+            <Divider sx={{ borderColor: '#232a3b' }} />
+
+            <TextField
+              label="Store Currency (Display)"
+              value={settings.currency}
+              onChange={update('currency')}
+              fullWidth
+              slotProps={{
+                input: {
+                  sx: { bgcolor: '#0e121a', color: '#ffffff' },
+                },
+              }}
+            />
+          </Stack>
         </Card>
       </Stack>
     </Container>
   )
 }
-
